@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Закон Чашки Кави Латте · Іра Анк</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:          #120a04;
+    --text:        #f5ede0;
+    --text-dim:    rgba(245,237,224,0.58);
+
+    --foam-col:    #f2e4c4;
+    --milk-col:    #d4a96a;
+    --coffee-col:  #c07840;
+    --syrup-col:   #e8c070;
+
+    --foam-bg:     rgba(242,228,196,0.08);
+    --milk-bg:     rgba(212,169,106,0.09);
+    --coffee-bg:   rgba(140,80,30,0.14);
+    --syrup-bg:    rgba(100,55,10,0.22);
+
+    --foam-border:   rgba(242,228,196,0.2);
+    --milk-border:   rgba(212,169,106,0.22);
+    --coffee-border: rgba(192,120,64,0.28);
+    --syrup-border:  rgba(232,192,112,0.35);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 64px 40px;
+    border-bottom: 1px solid var(--foam-border);
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--milk-col);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--foam-col);
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+    max-width: 580px;
+  }
+
+  /* ── CUP + LIST SECTION ── */
+  .cup-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 40px 64px;
+    border-bottom: 1px solid rgba(212,169,106,0.1);
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  /* ── CSS GLASS CUP ── */
+  .cup-image {
+    flex-shrink: 0;
+    width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .glass-cup {
+    position: relative;
+    width: 140px;
+  }
+
+  /* glass body */
+  .glass-body {
+    width: 140px;
+    height: 220px;
+    border-radius: 4px 4px 16px 16px;
+    border: 2px solid rgba(255,255,255,0.25);
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      inset 4px 0 12px rgba(255,255,255,0.08),
+      inset -4px 0 8px rgba(0,0,0,0.3),
+      0 8px 32px rgba(0,0,0,0.6);
+    background: rgba(255,255,255,0.04);
+  }
+
+  /* layers inside glass */
+  .glass-layer {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+  }
+
+  .gl-foam   { height: 20%;  background: linear-gradient(180deg, #f5ead5 0%, #e8d5b0 100%); }
+  .gl-milk   { height: 22%;  background: linear-gradient(180deg, #c8915a 0%, #b07840 100%); }
+  .gl-coffee { height: 32%;  background: linear-gradient(180deg, #7a3e1a 0%, #5a2a08 100%); }
+  .gl-syrup  { height: 26%;  background: linear-gradient(180deg, #3d1a06 0%, #1e0a02 100%); }
+
+  /* glass shine */
+  .glass-body::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 18px;
+    height: 85%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 100%);
+    border-radius: 10px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* layer dividers */
+  .glass-layer + .glass-layer {
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* glass base */
+  .glass-base {
+    width: 110px;
+    height: 10px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0 0 8px 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-top: none;
+  }
+
+  .glass-stem {
+    width: 30px;
+    height: 14px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.07);
+    border-left: 1px solid rgba(255,255,255,0.12);
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .glass-foot {
+    width: 100px;
+    height: 8px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* layer labels on the right */
+  .glass-labels {
+    position: absolute;
+    right: -80px;
+    top: 0;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .gl-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-left: 8px;
+  }
+
+  .gl-label::before {
+    content: '—';
+    opacity: 0.5;
+  }
+
+  .gl-label-foam   { height: 20%; color: var(--foam-col); }
+  .gl-label-milk   { height: 22%; color: var(--milk-col); }
+  .gl-label-coffee { height: 32%; color: var(--coffee-col); }
+  .gl-label-syrup  { height: 26%; color: var(--syrup-col); }
+
+  .cup-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--milk-col);
+    opacity: 0.4;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cup-image-placeholder svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.6;
+  }
+
+  .cup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    max-width: 360px;
+  }
+
+  .cup-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 22px;
+    border-radius: 12px;
+  }
+
+  .cup-row:nth-child(1) { background: var(--foam-bg);   border: 1px solid var(--foam-border); }
+  .cup-row:nth-child(2) { background: var(--milk-bg);   border: 1px solid var(--milk-border); }
+  .cup-row:nth-child(3) { background: var(--coffee-bg); border: 1px solid var(--coffee-border); }
+  .cup-row:nth-child(4) { background: var(--syrup-bg);  border: 1px solid var(--syrup-border); }
+
+  .cup-row-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .cup-row:nth-child(1) .cup-row-num { color: var(--foam-col); }
+  .cup-row:nth-child(2) .cup-row-num { color: var(--milk-col); }
+  .cup-row:nth-child(3) .cup-row-num { color: var(--coffee-col); }
+  .cup-row:nth-child(4) .cup-row-num { color: var(--syrup-col); }
+
+  .cup-row-name {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .cup-row:nth-child(1) .cup-row-name { color: var(--foam-col); }
+  .cup-row:nth-child(2) .cup-row-name { color: var(--milk-col); }
+  .cup-row:nth-child(3) .cup-row-name { color: var(--coffee-col); }
+  .cup-row:nth-child(4) .cup-row-name { color: var(--syrup-col); }
+
+  /* ── CARDS ── */
+  .cards-section {
+    padding: 40px 64px;
+    border-bottom: 1px solid rgba(212,169,106,0.1);
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    border-radius: 14px;
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0 24px;
+    align-items: start;
+  }
+
+  .card.foam   { background: var(--foam-bg);   border: 1px solid var(--foam-border); }
+  .card.milk   { background: var(--milk-bg);   border: 1px solid var(--milk-border); }
+  .card.coffee { background: var(--coffee-bg); border: 1px solid var(--coffee-border); }
+  .card.syrup  { background: var(--syrup-bg);  border: 1px solid var(--syrup-border);
+                 box-shadow: 0 0 40px rgba(232,192,112,0.05); }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1;
+    text-align: right;
+    padding-top: 2px;
+  }
+  .foam   .card-num { color: var(--foam-col); }
+  .milk   .card-num { color: var(--milk-col); }
+  .coffee .card-num { color: var(--coffee-col); }
+  .syrup  .card-num { color: var(--syrup-col); }
+
+  .card-body {
+    border-left: 1px solid;
+    padding-left: 24px;
+  }
+  .foam   .card-body { border-color: var(--foam-border); }
+  .milk   .card-body { border-color: var(--milk-border); }
+  .coffee .card-body { border-color: var(--coffee-border); }
+  .syrup  .card-body { border-color: var(--syrup-border); }
+
+  .card-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+  .foam   .card-tag { color: var(--foam-col); }
+  .milk   .card-tag { color: var(--milk-col); }
+  .coffee .card-tag { color: var(--coffee-col); }
+  .syrup  .card-tag { color: var(--syrup-col); }
+
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .card-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .card-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+  }
+  .foam   .card-question { color: var(--foam-col); }
+  .milk   .card-question { color: var(--milk-col); }
+  .coffee .card-question { color: var(--coffee-col); }
+  .syrup  .card-question { color: var(--syrup-col); }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 40px 64px 56px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .footer-accent {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--syrup-col);
+    line-height: 1.45;
+  }
+
+  .footer-note {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 720px) {
+    .cup-section { flex-direction: column; gap: 40px; padding: 60px 24px; }
+    .cup-image { width: 100%; max-width: 300px; }
+    .cup-list { max-width: 100%; }
+    .hero, .cards-section, .footer { padding: 60px 24px; }
+    .card { grid-template-columns: 1fr; gap: 0; padding: 24px 20px; }
+    .card-num { text-align: left; font-size: 2.2rem; margin-bottom: 12px; }
+    .card-body { border-left: none; padding-left: 0; border-top: 1px solid; padding-top: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-label">Іра Анк · Unlocking</p>
+  <h1 class="hero-title">Закон чашки кави латте</h1>
+  <p class="hero-text">Сьогодні поділюся з вами метафорою про рівні в спілкуванні. Коли ми спілкуємося з іншою людиною, нашу розмову можна порівняти з рівнями в каві — в каві латте. Кожен із вас хоча б раз в житті пив або бачив, як виглядає в прозорому стакані кава латте.</p>
+</div>
+
+<!-- CUP + LIST -->
+<div class="cup-section">
+
+  <div class="cup-image">
+    <div class="glass-cup">
+      <div class="glass-body">
+        <div class="glass-layer gl-foam"></div>
+        <div class="glass-layer gl-milk"></div>
+        <div class="glass-layer gl-coffee"></div>
+        <div class="glass-layer gl-syrup"></div>
+      </div>
+      <div class="glass-stem"></div>
+      <div class="glass-base"></div>
+      <div class="glass-foot"></div>
+      <div class="glass-labels">
+        <div class="gl-label gl-label-foam">Піна</div>
+        <div class="gl-label gl-label-milk">Молоко</div>
+        <div class="gl-label gl-label-coffee">Кава</div>
+        <div class="gl-label gl-label-syrup">Сироп</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cup-list">
+    <div class="cup-row">
+      <span class="cup-row-num">01</span>
+      <span class="cup-row-name">Піна</span>
+    </div>
+    <div class="cup-row">
+      <span class="cup-row-num">02</span>
+      <span class="cup-row-name">Молоко</span>
+    </div>
+    <div class="cup-row">
+      <span class="cup-row-num">03</span>
+      <span class="cup-row-name">Кава</span>
+    </div>
+    <div class="cup-row">
+      <span class="cup-row-num">04</span>
+      <span class="cup-row-name">Сироп</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- КАРТКИ -->
+<div class="cards-section">
+
+  <div class="card foam">
+    <div class="card-num">01</div>
+    <div class="card-body">
+      <p class="card-tag">Рівень · Поведінка</p>
+      <h2 class="card-name">Піна</h2>
+      <p class="card-desc">Обговорення того, про що розповідають у ЗМІ. Поверхневий рівень — факти, події, те, що на виду. Інструменти, лайфхаки, тренди.</p>
+      <p class="card-question">«Як зробити? Як отримати?»</p>
+    </div>
+  </div>
+
+  <div class="card milk">
+    <div class="card-num">02</div>
+    <div class="card-body">
+      <p class="card-tag">Рівень · Переконання</p>
+      <h2 class="card-name">Молоко</h2>
+      <p class="card-desc">Змістовна розмова, де є події та контекст. Рівень переконань — людина ділиться тим, у що вірить, чому довіряє або не довіряє.</p>
+      <p class="card-question">«Що саме робити?»</p>
+    </div>
+  </div>
+
+  <div class="card coffee">
+    <div class="card-num">03</div>
+    <div class="card-body">
+      <p class="card-tag">Рівень · Цінності</p>
+      <h2 class="card-name">Кава</h2>
+      <p class="card-desc">На цьому рівні клієнт показує себе таким, яким він є насправді. Рівень цінностей — тут з'являється справжня мотивація, сенси і те, що справді важливо.</p>
+      <p class="card-question">«Для чого робити? Для чого більшого? Навіщо це мені?»</p>
+    </div>
+  </div>
+
+  <div class="card syrup">
+    <div class="card-num">04</div>
+    <div class="card-body">
+      <p class="card-tag">Рівень · Відчуття</p>
+      <h2 class="card-name">Сироп</h2>
+      <p class="card-desc">Стан максимальної відкритості для світу, стан «тут і зараз». Рівень дуже сильних, глибинних відчуттів — те, що неможливо підробити.</p>
+      <p class="card-question">«В чому взагалі сенс усього того, що я роблю?»</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="footer-subtitle">Кожна розмова має свою глибину. Більшість зупиняється на рівні піни — і так нічого не змінює. Справжня робота відбувається глибше.</p>
+  <p class="footer-accent">Головне призначення коучингу — робота на рівні кави.</p>
+  <p class="footer-note">Відповідальність коуча — створити умови для спілкування саме на цьому рівні. Лише тут відбувається зміна точки зору, виявляються цінності, що пов'язують сенси, мотивацію та дії клієнта.</p>
+</div>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

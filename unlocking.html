@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Що таке коучінг Unlocking · Іра Анк</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:        #E6C547;
+    --gold-dim:    rgba(230,197,71,0.6);
+    --gold-border: rgba(230,197,71,0.2);
+    --bg:          #020B0A;
+    --bg-card:     rgba(5,31,27,0.9);
+    --text:        #f0ede8;
+    --text-dim:    rgba(240,237,232,0.6);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 48px;
+    text-align: center;
+    border-bottom: 1px solid var(--gold-border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230,197,71,0.05) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-style: italic;
+    color: var(--gold-dim);
+    margin-bottom: 48px;
+  }
+
+  .hero-nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-nav-item {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 8px 18px;
+    border: 1px solid var(--gold-border);
+    border-radius: 100px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 72px 64px;
+    max-width: 860px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--gold-border);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 600;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+
+  /* SECTION 1 — definition */
+  .definition {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .definition em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  /* SECTION 2 — formula */
+  .formula-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .formula-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 36px;
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .formula-term {
+    text-align: center;
+  }
+
+  .formula-term-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .formula-term-name {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    opacity: 0.7;
+  }
+
+  .formula-term.result .formula-term-label { color: var(--gold); }
+  .formula-term.result .formula-term-name  { color: var(--gold); }
+  .formula-term.potential .formula-term-label { color: #7ecfb0; }
+  .formula-term.potential .formula-term-name  { color: #7ecfb0; }
+  .formula-term.interference .formula-term-label { color: #e07070; }
+  .formula-term.interference .formula-term-name  { color: #e07070; }
+
+  .formula-op {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    color: var(--text-dim);
+    opacity: 0.6;
+  }
+
+  .formula-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .formula-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+
+  .formula-card.potential  { border-color: rgba(126,207,176,0.25); }
+  .formula-card.interference { border-color: rgba(224,112,112,0.25); }
+  .formula-card.values     {
+    grid-column: 1 / -1;
+    border-color: var(--gold-border);
+    background: rgba(230,197,71,0.04);
+  }
+
+  .fc-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .formula-card.potential   .fc-tag { color: #7ecfb0; }
+  .formula-card.interference .fc-tag { color: #e07070; }
+  .formula-card.values       .fc-tag { color: var(--gold); }
+
+  .fc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .fc-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* SECTION 3 — rules */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .rule-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .rule-card:hover {
+    border-color: rgba(230,197,71,0.4);
+    transform: translateY(-3px);
+  }
+
+  .rule-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--gold);
+    opacity: 0.25;
+    line-height: 1;
+  }
+
+  .rule-name {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 60px 64px;
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .footer-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--gold);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .footer-sub {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  @media (max-width: 680px) {
+    .hero, .section, .footer { padding: 48px 24px; }
+    .formula-cards { grid-template-columns: 1fr; }
+    .formula-card.values { grid-column: 1; }
+    .rules-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 420px) {
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-label">Іра Анк</p>
+  <h1 class="hero-title">Коучінг<br><em style="color:var(--gold);font-style:normal;">Unlocking</em></h1>
+  <p class="hero-subtitle">Про що це? Як це працює?</p>
+  <div class="hero-nav">
+    <span class="hero-nav-item">Визначення</span>
+    <span class="hero-nav-item">Формула</span>
+    <span class="hero-nav-item">Правила взаємодії</span>
+  </div>
+</div>
+
+<!-- 01 — ВИЗНАЧЕННЯ -->
+<div class="section">
+  <div class="section-num">01</div>
+  <p class="section-title">Що таке коучінг?</p>
+  <p class="definition">
+    Коучінг — це <em>творча діяльність</em>, процес створення специфічного середовища і простору під час структурованого спілкування,<br><br>
+    яке <em>пришвидшує шлях клієнта</em> до бажаних цілей, сприяє його навчанню, особистому і професійному розвитку<br><br>
+    за рахунок <em>максимального використання власного потенціалу</em>.
+  </p>
+</div>
+
+<!-- 02 — ФОРМУЛА -->
+<div class="section">
+  <div class="section-num">02</div>
+  <p class="section-title">Формула коучінгу</p>
+
+  <div class="formula-block">
+    <div class="formula-visual">
+      <div class="formula-term result">
+        <div class="formula-term-label">Р</div>
+        <div class="formula-term-name">Результат</div>
+      </div>
+      <div class="formula-op">=</div>
+      <div class="formula-term potential">
+        <div class="formula-term-label">П</div>
+        <div class="formula-term-name">Потенціал</div>
+      </div>
+      <div class="formula-op">−</div>
+      <div class="formula-term interference">
+        <div class="formula-term-label">В</div>
+        <div class="formula-term-name">Втручання</div>
+      </div>
+    </div>
+
+    <div class="formula-cards">
+      <div class="formula-card potential">
+        <p class="fc-tag">Потенціал</p>
+        <p class="fc-title">«Я можу»</p>
+        <p class="fc-desc">Все, що ми можемо, вміємо, знаємо. Навички, здібності, досвід — все, що стоїть після слів «я можу».</p>
+      </div>
+
+      <div class="formula-card interference">
+        <p class="fc-tag">Втручання</p>
+        <p class="fc-title">Перешкоди</p>
+        <p class="fc-desc">Обмеження, які людина накладає на себе або які накладають зовні. Те, що заважає розкрити потенціал.</p>
+      </div>
+
+      <div class="formula-card values">
+        <p class="fc-tag">Основа потенціалу</p>
+        <p class="fc-title">Цінності людини</p>
+        <p class="fc-desc">Фундамент, на якому будується весь потенціал. Саме цінності визначають, куди і навіщо людина рухається.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 — ПРАВИЛА -->
+<div class="section">
+  <div class="section-num">03</div>
+  <p class="section-title">Правила взаємодії у коучінгу</p>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div class="rule-name">Правдивість</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div class="rule-name">Безоціночність</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div class="rule-name">Неекспертність</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <div class="rule-name">Партнерство</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <div class="rule-name">Повага та підтримка</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">06</div>
+      <div class="rule-name">Конфіденційність</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="footer-quote">«Коучінг — це мистецтво провести співрозмовника від піни до сиропу.»</p>
+  <p class="footer-sub">Іра Анк · Коуч Unlocking</p>
+</div>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
